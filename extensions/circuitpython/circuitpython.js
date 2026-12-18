@@ -36,9 +36,9 @@ function setConnection(name, state) {
     button.dataset.state = state;
     button.title = button.textContent.trim() + ' (' + state + ')';
     button.setAttribute('aria-label', button.title);
-    button.disabled = state == 'busy';
-    if (name == 'drive') {
-        document.getElementById('upload-button').disabled = state != 'connected';
+    button.disabled = state === 'busy';
+    if (name === 'drive') {
+        document.getElementById('upload-button').disabled = state !== 'connected';
     }
 }
 
@@ -50,7 +50,7 @@ function addTerminalLine(type) {
     line.className = type;
     terminal.appendChild(line);
     if (terminal.childElementCount > maxTerminalLines) {
-        if (terminal.firstChild == serialLine) {
+        if (terminal.firstChild === serialLine) {
             serialLine = null;
         }
         terminal.firstChild.remove();
@@ -84,8 +84,8 @@ function showSerialData(text) {
     previousReturn = text.endsWith('\r');
     const parts = text.split(/\r\n|\r|\n/);
     for (let i = 0; i < parts.length; i++) {
-        const last = i == parts.length - 1;
-        if (last && parts[i] == '') break;
+        const last = i === parts.length - 1;
+        if (last && parts[i] === '') break;
         if (!serialLine) {
             serialLine = addTerminalLine('data');
             serialLine.appendChild(document.createTextNode(''));
@@ -129,6 +129,9 @@ function initDividers(workspace) {
     const vertical = document.getElementById('verticalDivider');
     const horizontal = document.getElementById('horizontalDivider');
     vertical.addEventListener('mousedown', startResize);
+    const explorer = document.getElementById('explorerDiv');
+    const left = document.getElementById('explorerDivider');
+    left.addEventListener('mousedown', startResize);
     horizontal.addEventListener('mousedown', startResize);
 
     function startResize(event) {
@@ -136,6 +139,7 @@ function initDividers(workspace) {
         event.preventDefault();
         const divider = event.currentTarget;
         const startWidth = output.offsetWidth;
+        const explorerWidth = explorer.offsetWidth;
         const startHeight = terminal.offsetHeight;
         const follow = atTerminalEnd();
 
@@ -143,11 +147,15 @@ function initDividers(workspace) {
             if (divider === vertical) {
                 const width = startWidth + event.clientX - move.clientX;
                 output.style.width = Math.max(0, width) + 'px';
-                Blockly.svgResize(workspace);
+                if (!editorMode) Blockly.svgResize(workspace);
+            } else if (divider === left) {
+                const width = explorerWidth + move.clientX - event.clientX;
+                explorer.style.width = Math.max(0, width) + 'px';
             } else {
                 const height = startHeight + event.clientY - move.clientY;
                 terminal.style.height = Math.max(0, height) + 'px';
             }
+            if (editorMode && editorView) editorView.requestMeasure();
             if (follow) {
                 terminal.scrollTop = terminal.scrollHeight;
             }

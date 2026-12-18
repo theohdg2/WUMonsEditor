@@ -16,18 +16,7 @@ let language = 'en'; // Default to English.
  * Initialize the page once everything is loaded.
  */
 function init() { 
-    document.getElementById('copy-code-button').addEventListener('click', myCopyFunction); 
-    document.getElementById('save-blocks-button').addEventListener('click', saveBlocks);
-    document.getElementById('load-blocks-button').addEventListener('click', () => {
-        document.getElementById('file-input').click();
-    });
     document.getElementById('file-input').addEventListener('change', loadBlocks);
-    document.addEventListener('keydown', function(event) {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() == 's') {
-            event.preventDefault();
-            saveBlocks();
-        }
-    }, true);
 
     // Inject Blockly.
     const workspace = Blockly.inject('blocklyDiv', {
@@ -52,6 +41,7 @@ function init() {
     if (typeof initCircuitPython == 'function') {
         initCircuitPython(workspace);
     }
+    initModes();
 }
 
 function getPythonCode() {
@@ -122,7 +112,7 @@ function saveBlocks() {
     console.log("File saved: "+a.download);
 };
 
-function loadBlocks() {
+function loadBlocks(event) {
     const file = event.target.files[0];
     if (!file) return;
 

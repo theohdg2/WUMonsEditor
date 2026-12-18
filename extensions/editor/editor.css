@@ -1,0 +1,140 @@
+#workspaceDiv, #editorDiv, #explorerDiv {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #101214;
+  color: #eee;
+  font: 13px Arial, sans-serif;
+}
+
+#workspaceDiv {
+  flex: 1;
+  min-width: 240px;
+}
+
+#blocklyDiv {
+  min-height: 0;
+  color: #000;
+  background: white;
+}
+
+body:not(.editing) :is(#editorDiv, #explorerDiv, #explorerDivider, #toggle-tree, #import-blocks, #save-all),
+.editing :is(#blocklyDiv, #upload-button, #codeTitle, #codeDiv, #horizontalDivider),
+.treeHidden :is(#explorerDiv, #explorerDivider) {
+  display: none;
+}
+
+.editing .app-container {
+  min-width: 880px;
+}
+
+.editing #workspaceDiv {
+  min-width: 380px;
+}
+
+.editing #terminalDiv {
+  flex: 1;
+}
+
+#modeBar, #driveTitle, #tabBar, #editorStatus {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  background: #16191c;
+}
+
+#modeBar, #driveTitle {
+  min-height: 34px;
+  gap: 2px;
+  border-bottom: 2px solid #12b5cd;
+}
+
+#modeBar button, #explorerDiv button, #tabBar button, #fileMenu button {
+  background: #292d31;
+  color: #eee;
+  border: none;
+  padding: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#modeBar button[aria-pressed=true] {
+  background: #12b5cd;
+  color: white;
+}
+
+#import-blocks { margin-left: auto; }
+
+#driveTitle strong {
+  margin: auto auto auto 7px;
+  color: #12b5cd;
+}
+
+#explorerDiv {
+  width: 200px;
+  min-width: 164px;
+}
+
+#explorerDivider, #verticalDivider {
+  flex: 0 0 10px;
+  cursor: col-resize;
+}
+
+#explorerDivider:hover { background: #0994a9; }
+#fileTree { flex: 1; overflow: auto; padding-top: 5px; }
+#fileTree ul { margin: 0; padding-left: 15px; list-style: none; }
+#fileTree > ul { padding: 0; }
+
+#fileTree button {
+  display: block;
+  background: transparent;
+  text-align: left;
+  min-width: 100%;
+  padding: 5px 8px;
+}
+
+#fileTree i { width: 20px; color: #aaa; }
+#fileTree .fa-folder, #fileTree .fa-folder-open { color: #12b5cd; }
+#fileTree button.active { background: #17434a; }
+#fileMenu button:hover, #fileTree button:hover, #driveTitle button:hover { background: #363b40; }
+
+#fileMenu, #closeDialog {
+  background: #222629;
+  border: 1px solid #12b5cd;
+  color: white;
+  font: 14px Arial, sans-serif;
+}
+
+#fileMenu {
+  position: fixed;
+  z-index: 1000;
+  max-height: 95vh;
+  overflow: auto;
+}
+
+#fileMenu button { display: block; width: 145px; text-align: left; }
+#closeDialog::backdrop { background: #0008; }
+#closeDialog button { padding: 5px 12px; }
+
+#editorDiv { flex: 1; }
+#tabBar { overflow-x: auto; scrollbar-width: thin; }
+#tabBar > div { display: flex; border-bottom: 2px solid transparent; }
+#tabBar .active { border-color: #12b5cd; }
+#tabBar .active button { background: #101214; }
+#tabBar .modified::before { content: '● '; color: white; }
+#editorHost { flex: 1; min-height: 0; overflow: hidden; }
+#editorHost .cm-editor { height: 100%; background: #101214; font-size: 15px; }
+#editorHost .cm-gutters { background: #191c1f; }
+#editorHost .cm-scroller { overflow: auto; }
+#editorHost .cm-focused { outline: none; }
+#editorHost .cm-tooltip-autocomplete li[aria-selected] { background: #087c8e; }
+#editorStatus {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid #12b5cd;
+}
+
+#editorStatus span:first-child { color: #12b5cd; }
+#modeBar button:disabled, #explorerDiv button:disabled { opacity: .5; cursor: default; }

@@ -37,12 +37,12 @@ async function toggleSerial() {
         port = await navigator.serial.requestPort();
         await port.open({ baudRate: serialBaudRate });
     } catch (error) {
-        if (error.name == 'NotFoundError') {
+        if (error.name === 'NotFoundError') {
             setConnection('serial', 'disconnected');
             showMessage('Serial selection cancelled.', 'warning');
         } else {
             setConnection('serial', 'error');
-            if (error.name == 'SecurityError' || error.name == 'NotAllowedError') {
+            if (error.name === 'SecurityError' || error.name === 'NotAllowedError') {
                 showMessage('Serial access denied.', 'error');
             } else {
                 showMessage('Cannot open port. Check the cable or close other serial apps.', 'error');

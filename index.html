@@ -15,6 +15,7 @@
 
     <link href="style.css" rel="stylesheet" />
     <link href="extensions/circuitpython/circuitpython.css" rel="stylesheet" />
+    <link href="extensions/editor/editor.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="toolbox_init.js"></script>
     <script src="toolbox_wukong.js"></script>
@@ -23,11 +24,39 @@
     <script src="extensions/circuitpython/serial.js"></script>
     <script src="extensions/circuitpython/filesystem.js"></script>
     <script src="extensions/circuitpython/circuitpython.js"></script>
+    <script src="libraries/codemirror/codemirror.js"></script>
+    <script src="extensions/editor/autocomplete.js"></script>
+    <script src="extensions/editor/editor.js"></script>
+    <script src="extensions/editor/explorer.js"></script>
+    <script src="extensions/editor/modes.js"></script>
   </head>
 
   <body onload="init()">
     <div class="app-container">
-      <div id="blocklyDiv" class="main"></div>
+      <aside id="explorerDiv">
+        <div id="driveTitle">
+          <strong>CIRCUITPY</strong>
+          <button id="new-file" title="New file"><i class="fa-solid fa-file-circle-plus"></i></button>
+          <button id="new-folder" title="New folder"><i class="fa-solid fa-folder-plus"></i></button>
+          <button id="refresh-tree" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+        <div id="fileTree"></div>
+      </aside>
+      <div id="explorerDivider"></div>
+      <div id="workspaceDiv">
+        <div id="modeBar">
+          <button id="toggle-tree" title="Toggle explorer"><i class="fa-solid fa-folder-tree"></i></button>
+          <button id="blocks-mode" aria-pressed="true"><i class="fa-solid fa-puzzle-piece"></i> BLOCKS</button>
+          <button id="editor-mode" aria-pressed="false"><i class="fa-solid fa-code"></i> EDITOR</button>
+          <button id="import-blocks"><i class="fa-solid fa-file-import"></i> Import from blocks</button>
+        </div>
+        <div id="blocklyDiv" class="main"></div>
+        <div id="editorDiv">
+          <div id="tabBar"></div>
+          <div id="editorHost"></div>
+          <div id="editorStatus"></div>
+        </div>
+      </div>
       <div id="verticalDivider"></div>
       <div id="outputDiv" class="main">
         <div id="buttonDiv">
@@ -41,7 +70,8 @@
           <button id="drive-button" disabled><span class="indicator"></span> Drive</button>
         </div>
         <button id="upload-button" class="iconButton" disabled><i class="fa-solid fa-upload"></i> UPLOAD</button>
-        <div class="panelTitle">code.py</div>
+        <button id="save-all" class="iconButton"><i class="fa-solid fa-floppy-disk"></i> SAVE ALL</button>
+        <div class="panelTitle" id="codeTitle">code.py</div>
         <div id="codeDiv">
                 <pre id="codeHolder" class="prettyprint" dir="ltr"></pre>
         </div>
@@ -54,5 +84,15 @@
         <div id="terminalDiv"></div>
       </div>
     </div>
+    <div id="fileMenu" hidden></div>
+    <input type="file" id="local-file" hidden />
+    <dialog id="closeDialog">
+      <form method="dialog">
+        <p id="closeQuestion"></p>
+        <button value="save" class="iconButton">Save</button>
+        <button value="discard">Discard</button>
+        <button value="cancel" autofocus>Cancel</button>
+      </form>
+    </dialog>
   </body>
 </html>
