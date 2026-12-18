@@ -1,0 +1,85 @@
+#outputDiv {
+  color: white;
+  font: 14px Arial, sans-serif;
+}
+
+#buttonDiv, #connectionDiv {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#buttonDiv button, #connectionDiv button {
+  flex: 1;
+}
+
+#outputDiv button {
+  padding: 5px;
+  cursor: pointer;
+}
+
+#outputDiv button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#connectionDiv button, .panelTitle button {
+  background: #171717;
+  border: 1px solid #444;
+  color: white;
+}
+
+.indicator {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #999;
+}
+
+[data-state="connected"] .indicator { background: #54db78; }
+[data-state="busy"] .indicator { background: orange; }
+[data-state="error"] .indicator { background: #ff6262; }
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  color: #12b5cd;
+  font-weight: bold;
+}
+
+#clear-button {
+  margin-left: auto;
+}
+
+#verticalDivider {
+  width: 10px;
+  cursor: col-resize;
+}
+
+#horizontalDivider {
+  height: 10px;
+  flex-shrink: 0;
+  background: linear-gradient(#444, #444) center / 100% 2px no-repeat;
+  cursor: row-resize;
+}
+
+#verticalDivider:hover { background: #0994a9; }
+#horizontalDivider:hover { background-image: linear-gradient(#12b5cd, #12b5cd); }
+
+#terminalDiv {
+  height: 35%;
+  min-height: 80px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.5 monospace;
+}
+
+#terminalDiv span { color: #999; }
+#terminalDiv .success { color: #54db78; }
+#terminalDiv .error { color: #ff6262; }
+#terminalDiv .warning { color: orange; }
+#terminalDiv .info { color: #12b5cd; }

@@ -14,27 +14,44 @@
     <script src="https://unpkg.com/blockly/msg/en.js"></script>
 
     <link href="style.css" rel="stylesheet" />
+    <link href="extensions/circuitpython/circuitpython.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="toolbox_init.js"></script>
     <script src="toolbox_wukong.js"></script>
     <script src="toolbox_finisher.js"></script>
     <script src="script.js"></script>
+    <script src="extensions/circuitpython/serial.js"></script>
+    <script src="extensions/circuitpython/filesystem.js"></script>
+    <script src="extensions/circuitpython/circuitpython.js"></script>
   </head>
 
   <body onload="init()">
     <div class="app-container">
       <div id="blocklyDiv" class="main"></div>
+      <div id="verticalDivider"></div>
       <div id="outputDiv" class="main">
         <div id="buttonDiv">
                 <button id="copy-code-button" class="iconButton">      <i class="fa-solid fa-copy"></i>        COPY    </button>
                 <button id="save-blocks-button" class="iconButton">    <i class="fa-solid fa-download"></i> SAVE   </button>
                 <button id="load-blocks-button" class="iconButton">     <i class="fa-solid fa-upload"></i>     LOAD   </button>
                 <input type="file" id="file-input" style="display: none;" accept=".xml" />
-                <HR/>
         </div>
+        <div id="connectionDiv">
+          <button id="serial-button" disabled><span class="indicator"></span> Serial</button>
+          <button id="drive-button" disabled><span class="indicator"></span> Drive</button>
+        </div>
+        <button id="upload-button" class="iconButton" disabled><i class="fa-solid fa-upload"></i> UPLOAD</button>
+        <div class="panelTitle">code.py</div>
         <div id="codeDiv">
                 <pre id="codeHolder" class="prettyprint" dir="ltr"></pre>
         </div>
+        <div id="horizontalDivider"></div>
+        <div class="panelTitle">
+          Serial terminal
+          <button id="clear-button"><i class="fa-solid fa-trash"></i> Clear</button>
+          <button id="toggle-button" aria-expanded="true" aria-controls="terminalDiv" aria-label="Toggle terminal"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div id="terminalDiv"></div>
       </div>
     </div>
   </body>

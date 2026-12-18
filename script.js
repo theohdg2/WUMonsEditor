@@ -22,6 +22,12 @@ function init() {
         document.getElementById('file-input').click();
     });
     document.getElementById('file-input').addEventListener('change', loadBlocks);
+    document.addEventListener('keydown', function(event) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() == 's') {
+            event.preventDefault();
+            saveBlocks();
+        }
+    }, true);
 
     // Inject Blockly.
     const workspace = Blockly.inject('blocklyDiv', {
@@ -43,6 +49,13 @@ function init() {
 
     workspace.addChangeListener(regenerate);
     reloadBlocks();
+    if (typeof initCircuitPython == 'function') {
+        initCircuitPython(workspace);
+    }
+}
+
+function getPythonCode() {
+    return Blockly.Python.workspaceToCode(Blockly.getMainWorkspace());
 }
 
 /**
@@ -56,9 +69,7 @@ function regenerate(_e) {
   }
   
   // Update the Python code
-  const generateLang = "python";
-  const generator = window[generateLang][`${generateLang}Generator`];
-  const code = Blockly.Python.workspaceToCode(Blockly.getMainWorkspace());
+  const code = getPythonCode();
   const codeHolder = document.getElementById('codeHolder');
   codeHolder.innerHTML = ''; // Delete old code.
   codeHolder.classList.remove('prettyprinted');
